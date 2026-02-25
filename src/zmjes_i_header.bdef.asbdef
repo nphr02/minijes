@@ -1,0 +1,127 @@
+managed implementation in class zbp_mjes_i_header unique;
+strict ( 2 );
+with draft;
+
+define behavior for ZMJES_I_HEADER //alias <alias_name>
+persistent table zmjes_header
+draft table zmjes_header_d
+lock master
+total etag LastChangedAt
+authorization master ( instance )
+// Agregamos esto:
+with additional save
+etag master LASTCHANGEDAT
+early numbering
+{
+  create;
+  update;
+  delete;
+  field ( readonly ) JesId;
+  association _Item { create; with draft; }
+  association _Comments { create; with draft; }
+  association _Attachments { create; with draft; }
+
+  action post;
+  determination executePosting on save { create; update; }
+  //  static action PostDirectly deep parameter ZHR_RAP_ABS_JHEADER result [1] ZHR_RAP_POST_RESULT;
+
+
+  mapping for zmjes_header
+    {
+      JesId                    = JESID;
+      Status                   = STATUS;
+      CompanyCode              = BUKRS;
+      AccountingDocumentType   = BLART;
+      DocumentDate             = BLDAT;
+      PostingDate              = BUDAT;
+      FiscalPeriod             = MONAT;
+      TransactionCurrency      = WAERS;
+      CreatedBy                = CREATEDBY;
+      ApprovedBy               = APPROVEDBY;
+      CompanyCodePosted        = BUKRS_POSTED;
+      AccountingDocumentPosted = BELNR_POSTED;
+      FiscalYearPosted         = GJAHR_POSTED;
+      LastChangedAt            = LASTCHANGEDAT;
+      LastChangedBy            = LASTCHANGEDBY;
+    }
+
+  draft action Edit;
+  draft action Activate optimized;
+  draft action Discard;
+  draft action Resume;
+  draft determine action Prepare;
+}
+
+define behavior for ZMJES_I_ITEM //alias <alias_name>
+persistent table zmjes_item
+draft table zmjes_item_d
+lock dependent by _Header
+authorization dependent by _Header
+etag dependent
+early numbering
+{
+  update;
+  delete;
+  field ( readonly ) JesId, AccountingDocumentItem;
+  association _Header { with draft; }
+
+  mapping for zmjes_item
+    {
+      JesId                       = JESID;
+      AccountingDocumentItem      = itemno;
+      FinancialAccountType        = koart;
+      GLAccount                   = racct;
+      AmountInTransactionCurrency = wsl;
+    }
+
+}
+
+define behavior for ZMJES_I_COMMENTS //alias <alias_name>
+persistent table zmjes_comments
+draft table zmjes_comments_d
+lock dependent by _Header
+authorization dependent by _Header
+etag dependent
+{
+  update;
+  delete;
+  field ( readonly ) JesId;
+  field ( readonly : update ) CommentId;
+  association _Header { with draft; }
+
+  mapping for zmjes_comments
+    {
+      JesId       = JESID;
+      CommentId   = COMMENT_ID;
+      CommentText = COMMENT_TEXT;
+      CreatedBy   = CREATEDBY;
+      Createdat   = CREATEDAT;
+    }
+
+}
+
+define behavior for ZMJES_I_ATTACH //alias <alias_name>
+persistent table zmjes_attach
+draft table zmjes_attach_d
+lock dependent by _Header
+authorization dependent by _Header
+etag dependent
+{
+  update;
+  delete;
+  field ( readonly ) JesId;
+  field ( readonly : update ) AttId;
+  association _Header { with draft; }
+
+  mapping for zmjes_attach
+    {
+      JesId       = JESID;
+      AttId       = attid;
+      FileContent = filecontent;
+      filename    = filename;
+      MimeType    = mimetype;
+      createdby   = createdby;
+      Createdat   = CREATEDAT;
+    }
+
+}

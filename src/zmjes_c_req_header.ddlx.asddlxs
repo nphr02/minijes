@@ -1,0 +1,88 @@
+@Metadata.layer: #CORE
+annotate entity ZMJES_C_REQ_HEADER
+    with 
+{
+@UI.facet: [{
+      id: 'Header',
+      purpose: #STANDARD,
+      position: 10 ,
+      label: 'Header',
+      type: #IDENTIFICATION_REFERENCE
+  },
+  {
+      id: 'Item',
+      purpose: #STANDARD,
+      position: 20 ,
+      label: 'Items',
+      type: #LINEITEM_REFERENCE,
+      targetElement: '_Item'
+  },
+  {
+      id: 'Comments',
+      purpose: #STANDARD,
+      position: 30 ,
+      label: 'Comments',
+      type: #LINEITEM_REFERENCE,
+      targetElement: '_Comments'
+  } ,
+      {
+      id: 'Attachments',     
+      purpose: #STANDARD,
+      position: 40 ,
+      label: 'Attachments',      
+      type: #LINEITEM_REFERENCE,
+      targetElement: '_Attachments'
+  }  
+  ]
+
+@UI.lineItem: [{ position: 10 }, { type:#FOR_ACTION, dataAction: 'post', label: 'Post Document' }]
+@UI.identification: [{ position: 10 }, { type:#FOR_ACTION, dataAction: 'post', label: 'Post Document' } ]
+    JesId;
+@UI.lineItem: [{ position: 15 }]
+@UI.identification: [{ position: 15 }]
+    Status;
+@UI.lineItem: [{ position: 20 }]
+@UI.identification: [{ position: 20 }]  
+    CompanyCode;
+@UI.lineItem: [{ position: 50 }]
+@UI.identification: [{ position: 50 }]
+    AccountingDocumentType;
+@UI.lineItem: [{ position: 60 }]
+@UI.identification: [{ position: 60 }]
+    DocumentDate;
+@UI.lineItem: [{ position: 70 }]
+@UI.identification: [{ position: 70 }]
+    PostingDate;
+@UI.lineItem: [{ position: 80 }]
+@UI.identification: [{ position: 80 }]
+    FiscalPeriod;
+@UI.lineItem: [{ position: 90 }]
+@UI.identification: [{ position: 90 }]
+    TransactionCurrency;
+@UI.lineItem: [{ position: 100 }]
+@UI.identification: [{ position: 100 }]
+    CreatedBy;
+@UI.lineItem: [{ position: 110 }]
+@UI.identification: [{ position: 110 }]
+    ApprovedBy;
+@UI.lineItem: [{ position: 114 }]
+@UI.identification: [{ position: 114 }]
+    CompanyCodePosted;
+
+@UI.identification: [{ position: 115 }]
+@Consumption.semanticObject: 'AccountingDocument'
+@UI.lineItem: [
+{ position : 115, semanticObject: 'AccountingDocument' , semanticObjectAction: 'impact',
+  type: #WITH_INTENT_BASED_NAVIGATION, value: 'AccountingDocumentPosted' }
+]              
+    AccountingDocumentPosted;
+@UI.lineItem: [{ position: 116 }]
+@UI.identification: [{ position: 116 }]    
+    FiscalYearPosted;
+@UI.lineItem: [{ position: 120 }]
+@UI.identification: [{ position: 120 }]
+    LastChangedAt;
+@UI.lineItem: [{ position: 130 }]
+@UI.identification: [{ position: 130 }]
+    LastChangedBy;
+}

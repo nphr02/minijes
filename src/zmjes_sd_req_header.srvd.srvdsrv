@@ -1,0 +1,7 @@
+@EndUserText.label: 'Mini JES Requestor app service def'
+define service ZMJES_SD_REQ_HEADER {
+  expose ZMJES_C_REQ_HEADER;
+  expose ZMJES_C_REQ_ITEM;
+  expose ZMJES_C_REQ_COMMENTS;
+  expose ZMJES_C_REQ_ATTACH;
+}

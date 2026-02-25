@@ -1,0 +1,7 @@
+CLASS zbp_mjes_i_header DEFINITION PUBLIC ABSTRACT FINAL FOR BEHAVIOR OF zmjes_i_header.
+
+
+ENDCLASS.
+
+CLASS zbp_mjes_i_header IMPLEMENTATION.
+ENDCLASS.
